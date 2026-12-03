@@ -1,0 +1,144 @@
+/* 1. Общие настройки и цветовая палитра */
+:root {
+    --bg: #101010;
+    --panel: #191919;
+    --text: #f7f4ed;
+    --muted: #b9b5ac;
+    --line: #3a3835;
+    --red: #ed1820;
+    --yellow: #ffbd17;
+    --blue: #3931c7;
+}
+* { box-sizing: border-box; }
+html {
+    scroll-padding-top: 116px; /* Якоря не прячутся под закреплённой шапкой. */
+    scroll-behavior: smooth;
+}
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 Arial, Helvetica, sans-serif; }
+img { display: block; width: 100%; height: auto; }
+a { color: var(--yellow); text-underline-offset: 4px; }
+a:hover { color: var(--text); }
+a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 5px; }
+h1, h2, h3 { margin: 0 0 16px; line-height: 1.12; overflow-wrap: break-word; }
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.025em; }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 16px; }
+figure { margin: 0 0 24px; }
+figcaption { color: var(--muted); font-size: .83rem; margin-top: 8px; }
+.container { width: min(100% - 32px, 1100px); margin-inline: auto; }
+.skip-link { position: fixed; top: 8px; left: 8px; padding: 8px 12px; background: var(--yellow); color: #111; transform: translateY(-160%); z-index: 10; }
+.skip-link:focus { transform: translateY(0); color: #111; }
+/* 2. Шапка и навигация. Flexbox для выравнивания в строку. */
+.site-header {
+    position: sticky; /* Шапка остаётся наверху при прокрутке. */
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid var(--line);
+    background: #080808;
+}
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 24px;
+    padding-block: 8px;
+}
+.header-inner nav { width: 100%; }
+.header-inner .menu { justify-content: space-between; gap: 4px 8px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
+.brand__name { font: bold clamp(1.2rem, 4vw, 1.55rem)/1 Georgia, 'Times New Roman', serif; white-space: nowrap; text-shadow: 2px 2px 0 var(--blue); }
+.brand__name b:first-child { color: var(--red); }
+.brand__name b:last-child { color: var(--yellow); }
+/* 3. Логотип TW: 51 × 36 px на телефоне, 68 × 48 px на ПК. */
+.brand__mark {
+    position: relative;
+    width: 51px;
+    height: 36px;
+    flex-shrink: 0;
+    filter: drop-shadow(2px 2px 0 var(--blue));
+}
+.brand__t, .brand__w { position: absolute; display: block; }
+.brand__t { z-index: 2; left: 1.47%; top: 6.25%; width: 54.41%; height: 81.25%; background: var(--red); clip-path: polygon(3% 0, 17% 4%, 36% 6%, 60% 4%, 96% 0, 100% 5%, 97% 15%, 81% 34%, 75% 23%, 65% 19%, 59% 19%, 59% 88%, 63% 93%, 75% 95%, 75% 100%, 25% 100%, 25% 95%, 38% 93%, 40% 88%, 40% 21%, 34% 18%, 23% 21%, 7% 34%, 1% 21%, 0 11%); }
+.brand__w { left: 36.76%; top: 10.42%; width: 61.76%; height: 83.33%; background: var(--yellow); clip-path: polygon(0 0, 25% 9%, 23% 25%, 25% 40%, 38% 73%, 44% 21%, 53% 16%, 65% 73%, 75% 40%, 82% 10%, 100% 0, 97% 33%, 91% 58%, 82% 80%, 72% 100%, 52% 100%, 50% 67%, 47% 57%, 43% 76%, 41% 100%, 21% 100%, 10% 78%, 3% 51%, 0 25%); }
+.menu, .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 0; }
+.menu a { display: block; padding: 10px 0; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; font-size: .875rem; }
+.menu a:hover, .menu a[aria-current="page"] { color: var(--text); border-color: var(--yellow); }
+/* 4. Главная: сначала одна колонка (Mobile First). */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 42px; border-bottom: 1px solid var(--line); align-items: center; }
+.hero h1 span { color: var(--yellow); }
+.hero__art { margin: 0; }
+.hero__art img { border: 1px solid var(--line); }
+.eyebrow { color: var(--yellow); font-size: .75rem; text-transform: uppercase; font-weight: bold; letter-spacing: .12em; margin-bottom: 12px; }
+.lead { color: var(--muted); font-size: 1.15rem; max-width: 65ch; }
+.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; background: var(--yellow); color: #111; padding: 12px 18px; font-weight: bold; text-decoration: none; line-height: 1.4; }
+.button:hover { background: #ffe092; color: #111; }
+.section { padding-block: 36px; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.section-heading span, .meta { color: var(--muted); font-size: .84rem; }
+.card-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.story-card { background: var(--panel); border: 1px solid var(--line); padding: 14px; }
+.story-card__image { display: block; margin-bottom: 16px; }
+.story-card h3 a { color: var(--text); text-decoration: none; }
+.story-card h3 a:hover { color: var(--yellow); }
+.story-card > p:last-child { color: var(--muted); margin-bottom: 0; }
+/* 5. Статьи и учебные задания */
+.article-page { max-width: 850px; margin-inline: auto; }
+.article-header { margin-bottom: 28px; }
+.article-header h1 { font-size: clamp(2.25rem, 5.8vw, 4.3rem); }
+.article-nav { display: flex; flex-wrap: wrap; gap: 10px 22px; padding-block: 12px; border-block: 1px solid var(--line); margin-bottom: 28px; }
+.prose { max-width: 760px; margin-inline: auto; }
+.prose p { line-height: 1.8; }
+.prose figure { margin-block: 24px; }
+.prose section + section { margin-top: 40px; }
+.prose h2 { margin-top: 20px; }
+.exercise { width: 100%; aspect-ratio: 5 / 4; max-height: 400px; border: 1px solid var(--line); display: block; background: #f0f0f0; }
+/* 6. Подвал */
+.site-footer { border-top: 1px solid var(--line); background: #080808; margin-top: 20px; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; padding: 28px 0 76px; }
+.footer-inner p { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+.footer-links a { color: var(--muted); font-size: .85rem; }
+.footer-links a:hover { color: var(--yellow); }
+/* 7. Стрелка наверх: обычная якорная ссылка, без JavaScript. */
+.back-to-top {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    color: #111;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 26px;
+    line-height: 1;
+}
+.back-to-top:hover { background: #ffe092; color: #111; }
+
+/* 8. Расширяем макет на больших экранах (Mobile First). */
+@media (min-width: 600px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 700px) {
+    html { scroll-padding-top: 100px; }
+    .header-inner { justify-content: space-between; gap: 12px 24px; padding-block: 16px; }
+    .header-inner nav { width: auto; }
+    .header-inner .menu { gap: 8px 22px; }
+    .menu a { font-size: .95rem; }
+    .brand { gap: 13px; }
+    .brand__mark { width: 68px; height: 48px; }
+    .footer-inner { padding-block: 28px; }
+    .back-to-top { right: 24px; bottom: 24px; }
+}
+@media (min-width: 850px) {
+    .hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; padding-block: 64px; }
+    .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .section { padding-block: 48px; }
+}
+
+/* Если пользователь отключил анимацию в настройках устройства. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Динозавр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="viewport" style="--scale: 0.3" data-mode="fullscreen">
+
+        <div class="scene">
+
+            <!-- Ветка + листья -->
+            <div class="branch">
+                <div class="branch-triangle"></div>
+                <div class="leaf" style="--x: 62px; --y: -36px; --r: -112deg;"></div>
+                <div class="leaf" style="--x: 43px; --y: 29px;  --r: 68deg;"></div>
+                <div class="leaf" style="--x: 83px; --y: 30px;  --r: 68deg;"></div>
+            </div>
+
+            <!-- Трава -->
+            <div class="grass" style="--x: 395px; --y: 234px; --r: 25deg;"></div>
+            <div class="grass" style="--x: 438px; --y: 249px; --r: 55deg; --z: 3;"></div>
+            <div class="grass" style="--x: 397px; --y: 241px; --r: -40deg; --z: 4;"></div>
+
+            <!-- Динозавр -->
+            <div class="dino">
+
+                <div class="tail"><div class="ring"></div></div>
+
+                <div class="arm" style="--x: 118px; --y: 77px; --c: #5c8b15;">
+                    <div class="shoulder"></div>
+                    <div class="hand"></div>
+                </div>
+
+                <div class="neck"></div>
+
+                <div class="leg" style="--x: 88px; --y: 107px; --h: 48px; --c: #5c8b15;">
+                    <div class="shin"></div>
+                    <div class="foot"></div>
+                </div>
+
+                <div class="leg" style="--x: 63px; --y: 115px; --h: 46px; --c: #70a91a;">
+                    <div class="shin"></div>
+                    <div class="foot"></div>
+                </div>
+
+                <div class="body"></div>
+
+                <div class="head">
+                    <div class="antennae">
+                        <div class="antenna" style="--r: -15deg;"></div>
+                        <div class="antenna" style="--r: 15deg;"></div>
+                    </div>
+                    <div class="face">
+                        <div class="eyes">
+                            <div class="eye"><div class="glint"></div></div>
+                            <div class="eye"><div class="glint"></div></div>
+                        </div>
+                        <div class="nostrils">
+                            <div class="nostril"></div>
+                            <div class="nostril"></div>
+                        </div>
+                        <div class="teeth">
+                            <div class="tooth" style="--x: 0;    --y: -2;   --r: 355deg;"></div>
+                            <div class="tooth" style="--x: 9px;  --y: 0px; --r: 7deg;"></div>
+                            <div class="tooth" style="--x: 18px; --y: 2px; --r: 19deg;"></div>
+                            <div class="tooth" style="--x: 27px; --y: 4px; --r: 31deg;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arm" style="--x: 100px; --y: 91px; --c: #70a91a;">
+                    <div class="shoulder"></div>
+                    <div class="hand"></div>
+                </div>
+
+            </div>
+
+            <!-- Земля -->
+            <div class="ground"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const vp = document.querySelector('.viewport');
+        const W = 500, H = 400;
+
+        const baseScale = parseFloat(
+            getComputedStyle(vp).getPropertyValue('--scale')
+        ) || 1;
+
+        function applyScale() {
+            if (vp.dataset.mode === 'fullscreen') {
+                const s = Math.min(innerWidth / W, innerHeight / H);
+                vp.style.setProperty('--scale', s);
+            } else {
+                vp.style.setProperty('--scale', baseScale);
+            }
+        }
+
+        applyScale();
+        addEventListener('resize', applyScale);
+    </script>
+
+</body>
+</html>

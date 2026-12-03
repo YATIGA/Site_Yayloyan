@@ -1,0 +1,340 @@
+/* ---------- СБРОС ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- МАСШТАБИРУЮЩАЯ ОБЁРТКА ---------- */
+.viewport {
+    --scale: 1;
+    --w: 500px;
+    --h: 400px;
+    
+
+    width:  calc(var(--w) * var(--scale));
+    height: calc(var(--h) * var(--scale));
+    overflow: hidden;
+}
+
+/* ---------- СЦЕНА ---------- */
+.scene {
+    width: var(--w);
+    height: var(--h);
+    background-color: #fff;
+    position: relative;
+    overflow: hidden;
+
+    transform: scale(var(--scale));
+    transform-origin: top left;
+}
+
+/* ---------- ЗЕМЛЯ ---------- */
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    z-index: 1;
+    background: repeating-linear-gradient(
+        90deg,
+        #fdd835 0 25px,
+        #f9a825 25px 50px
+    );
+}
+
+/* ---------- ДИНОЗАВР ---------- */
+.dino {
+    position: absolute;
+    left: -20px;
+    bottom: 80px;
+    width: 180px;
+    height: 160px;
+    z-index: 5;
+
+    transform: scale(1.5);
+    transform-origin: bottom left;
+}
+
+/* ---------- ХВОСТ ---------- */
+.tail {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 61px;
+    height: 82px;
+    transform-origin: 100% 40%;
+    transform: rotate(-25deg);
+}
+
+.tail .ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 122px;
+    height: 82px;
+    border-radius: 100%;
+    border-left: 14px solid #8bc34a;
+}
+
+/* ---------- ТЕЛО ---------- */
+.body {
+    position: absolute;
+    left: 38px;
+    top: 59px;
+    width: 90px;
+    height: 64px;
+    border-radius: 55% 52% 42% 55%;
+    background: radial-gradient(
+        circle at 60% 58%,
+        #edf7c5 0,
+        #c0df68 22%,
+        #95c72e 55%,
+        #8bc34a 100%
+    );
+}
+
+/* ---------- ШЕЯ ---------- */
+.neck {
+    position: absolute;
+    left: 106px;
+    top: 40px;
+    width: 23px;
+    height: 30px;
+    background-color: #8bc34a;
+    transform: rotate(25deg);
+}
+
+/* ---------- РУКА ---------- */
+.arm {
+    position: absolute;
+    left: var(--x, 0);
+    top: var(--y, 0);
+    width: 48px;
+    height: 32px;
+    transform-origin: 0 23%;
+    transform: rotate(18deg);
+    color: var(--c, #70a91a);
+}
+
+.arm .shoulder {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 42px;
+    height: 12px;
+    background: currentColor;
+    border-radius: 40% / 50%;
+}
+
+.arm .hand {
+    position: absolute;
+    left: 32px;
+    top: 4px;
+    width: 16px;
+    height: 28px;
+    background: currentColor;
+    border-radius: 40% 40% 55% 55%;
+}
+
+/* ---------- ЛАПА ---------- */
+.leg {
+    position: absolute;
+    left: var(--x, 0);
+    top: var(--y, 0);
+    width: 40px;
+    height: var(--h, 48px);
+    color: var(--c, #5c8b15);
+}
+
+.leg .shin {
+    position: absolute;
+    left: 2px;
+    top: 0;
+    width: 20px;
+    height: 40px;
+    background: currentColor;
+    border-radius: 55% 55% 40% 40%;
+}
+
+.leg .foot {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 38px;
+    height: 16px;
+    border-radius: 60% 40% 50% 50%;
+    background: radial-gradient(
+        circle at 55% 55%,
+        #edf7c5 0,
+        currentColor 100%
+    );
+}
+
+/* ---------- ГОЛОВА ---------- */
+.head {
+    position: absolute;
+    left: 112px;
+    top: -8px;
+    width: 68px;
+    height: 66px;
+    transform-origin: 50% 61.5%;
+    transform: rotate(12deg);
+}
+
+/* ---------- УСИКИ ---------- */
+.antennae {
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    left: 30px;
+    top: -2px;
+    width: 16px;
+    height: 18px;
+}
+
+.antenna {
+    width: 4px;
+    background: #82bd22;
+    border-radius: 50% / 10%;
+    transform: rotate(var(--r, 0deg));
+}
+
+/* ---------- МОРДА ---------- */
+.face {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 68px;
+    height: 52px;
+    background: #82bd22;
+    border-radius: 50% 52% 46% 50%;
+}
+
+/* ---------- ГЛАЗА ---------- */
+.eyes {
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    left: 13px;
+    top: 8px;
+    width: 30px;
+    height: 13px;
+}
+
+.eye {
+    position: relative;
+    width: 11px;
+    background: black;
+    border-radius: 50%;
+}
+
+.glint {
+    position: absolute;
+    left: 3px;
+    top: 5px;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+}
+
+/* ---------- НОЗДРИ ---------- */
+.nostrils {
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    left: 32px;
+    top: 29px;
+    width: 12px;
+    height: 4px;
+}
+
+.nostril {
+    width: 4px;
+    background: #000;
+    border-radius: 50%;
+}
+
+/* ---------- ЗУБЫ ---------- */
+.teeth {
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    width: 34px;
+    height: 8px;
+}
+
+.tooth {
+    position: absolute;
+    width: 7px;
+    height: 8px;
+    background: #f1f518;
+    clip-path: polygon(15% 0, 85% 0, 50% 100%);
+
+    right: var(--x, 0);
+    bottom: var(--y, 0);
+    transform: rotate(var(--r, 0deg)) scaleX(var(--flip, 1));
+}
+
+/* ---------- ТРАВА ---------- */
+.grass {
+    position: absolute;
+    width: 8px;
+    height: 90px;
+    background-color: #4caf50;
+    border-radius: 50% 50% 0 0;
+
+    left: var(--x, 0);
+    top: var(--y, 0);
+    z-index: var(--z, 2);
+
+    transform: rotate(var(--r, 0deg)) scaleX(var(--flip, 1));
+}
+
+/* ---------- ВЕТКА ---------- */
+.branch {
+    position: absolute;
+    left: 346px;
+    top: 48px;
+    width: 160px;
+    height: 14px;
+    transform: rotate(-35deg);
+    z-index: 3;
+}
+
+.branch-triangle {
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-right: 160px solid #5d3a1a;
+}
+
+/* ---------- ЛЕПЕСТКИ ---------- */
+.leaf {
+    position: absolute;
+    width: 55px;
+    height: 22px;
+    border-radius: 0 100% 0 100%;
+    background-color: #66bb6a;
+    box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.15);
+    z-index: 4;
+
+    left: var(--x, 0);
+    top: var(--y, 0);
+
+    transform: rotate(var(--r, 0deg)) scaleX(var(--flip, 1));
+}

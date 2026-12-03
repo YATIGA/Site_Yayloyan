@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Практические работы и будущий курсовой проект.">
+    <title>Задания — The Watcher</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">К содержимому</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html" aria-label="The Watcher — главная">
+                <!-- Логотип: две фигуры, нарисованные CSS. Без изображения и SVG. -->
+                <span class="brand__mark" aria-hidden="true"><span class="brand__t"></span><span class="brand__w"></span></span>
+                <span class="brand__name"><b>T</b>he <b>W</b>atcher</span>
+            </a>
+            <nav aria-label="Основное меню"><ul class="menu"><li><a href="../index.html">Главная</a></li><li><a href="../pages/review.html">Разборы</a></li><li><a href="../pages/culture.html">Культура</a></li><li><a href="../pages/assignments.html" aria-current="page">Задания</a></li></ul></nav>
+        </div>
+    </header>
+    <main id="main" class="container">
+        <section class="section article-page"><header class="article-header"><p class="eyebrow">Учебный раздел / Веб-вёрстка</p><h1>Практические работы</h1><p class="lead">Здесь собраны задания по курсу. Музыкальная часть сайта и учебные работы используют одну общую структуру.</p></header>
+        <article class="prose" id="task1"><h2>01. Рисунок средствами CSS</h2><p>Первая работа представляет собой иллюстрацию динозавра, составленную из HTML-элементов. Рисунок сохранён из исходного архива и встроен в страницу. Внутри него работают собственные правила CSS, поэтому оформление не конфликтует с музыкальными статьями.</p>
+        <figure><iframe class="exercise" src="../assets/dinosaur-art/index.html" title="Практическая работа: рисунок динозавра средствами HTML и CSS" loading="lazy"></iframe><figcaption>Исходная работа. Изменён только режим масштабирования для встраивания.</figcaption></figure><p><a href="../assets/dinosaur-art/index.html">Открыть рисунок отдельно ↗</a></p>
+        <figure><img src="../assets/img/layout.svg" alt="Схема блоков веб-страницы" width="720" height="420" loading="lazy"><figcaption>Схема композиции страницы: шапка, контент, боковой блок и подвал.</figcaption></figure>
+        <p>Графический рисунок показывает, что CSS предназначен не только для оформления текста. С помощью размеров, цвета, скругления углов и позиционирования можно построить сложный объект из простых фигур. Каждая часть исходной сцены располагается внутри общей области, а свойство transform позволяет изменять размеры и направление элементов. При этом размеры соседних деталей остаются предсказуемыми, если все они привязаны к одному контейнеру.</p>
+<p>Для размещения работы на сайте используется iframe. Это отдельный HTML-документ внутри основной страницы. Его стили не изменяют шапку, меню или текст The Watcher. Такой вариант особенно удобен для упражнений, написанных до создания общего проекта: они могут содержать собственные правила для body и повторяющиеся названия классов. Внешняя страница задаёт размер рамки, а исходный скрипт масштабирует сцену внутри неё.</p>
+
+        </article>
+        <section class="section prose" aria-labelledby="task2"><h2 id="task2">02. Многостраничный сайт The Watcher</h2><figure><img src="../assets/img/mic.svg" alt="Студийный микрофон" width="720" height="420" loading="lazy"><figcaption>Общая тема проекта — музыкальная журналистика.</figcaption></figure><p>Вторая часть учебного проекта посвящена созданию сайта на основе семантического HTML и внешней таблицы стилей. Главная страница знакомит с изданием и содержит ссылки на материалы. Статья позволяет проверить работу длинных текстовых блоков, иллюстраций и внутреннего оглавления. Меню и нижняя часть сайта сохраняют одинаковое оформление на всех страницах. Для расположения карточек используется Grid, а для меню — Flexbox. Это позволяет отказаться от табличной вёрстки.</p>
+
+        <figure><img src="../assets/img/vinyl.svg" alt="Виниловая пластинка и проигрыватель" width="720" height="420" loading="lazy"><figcaption>Локальные изображения доступны без подключения к интернету.</figcaption></figure><p>Все материалы находятся в отдельных файлах, поэтому сайт можно открыть на компьютере без специальной сборки. Относительные пути помогают переносить проект между папками и публиковать его в репозитории. Дополнительные страницы получают общий файл CSS и собственное содержимое. При добавлении новых упражнений достаточно повторить структуру существующей страницы и создать ссылку в разделе заданий.</p>
+
+        <figure><img src="../assets/img/notebook.svg" alt="Блокнот для текста и карандаш" width="720" height="420" loading="lazy"><figcaption>Место для планирования следующих практических работ.</figcaption></figure>
+        <h2>Следующие работы и курсовой проект</h2><p>Здесь будут размещаться задания после получения условий и их выполнения. Сейчас не добавлены фиктивные отчёты или неработающие ссылки. При переходе к серверному программированию общие части страниц можно перенести в шаблоны, а содержимое статей хранить отдельно от оформления.</p></section></section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div><strong>The Watcher</strong><p>Независимый взгляд на хип-хоп. Учебный веб-проект.</p></div>
+            <nav aria-label="Меню подвала"><ul class="footer-links"><li><a href="../index.html">Главная</a></li><li><a href="../pages/review.html">Разборы</a></li><li><a href="../pages/culture.html">Культура</a></li><li><a href="../pages/assignments.html" aria-current="page">Задания</a></li><li><a href="https://t.me/thewatcher812">Telegram</a></li></ul></nav>
+        </div>
+    </footer>
+    <!-- Возврат к началу страницы -->
+    <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+</body>
+</html>
