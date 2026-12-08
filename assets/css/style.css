@@ -29,7 +29,7 @@ figcaption { color: var(--muted); font-size: .83rem; margin-top: 8px; }
 .container { width: min(100% - 32px, 1100px); margin-inline: auto; }
 .skip-link { position: fixed; top: 8px; left: 8px; padding: 8px 12px; background: var(--yellow); color: #111; transform: translateY(-160%); z-index: 10; }
 .skip-link:focus { transform: translateY(0); color: #111; }
-/* 2. Шапка и навигация. Flexbox для выравнивания в строку. */
+/* 2. Шапка: Grid для основных блоков, Flexbox для пунктов меню. */
 .site-header {
     position: sticky; /* Шапка остаётся наверху при прокрутке. */
     top: 0;
@@ -37,16 +37,67 @@ figcaption { color: var(--muted); font-size: .83rem; margin-top: 8px; }
     border-bottom: 1px solid var(--line);
     background: #080808;
 }
+/* Логотип и бургер в первой строке, основное меню во второй. */
 .header-inner {
-    display: flex;
-    flex-wrap: wrap;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: center;
-    gap: 4px 24px;
+    gap: 4px 12px;
     padding-block: 8px;
 }
-.header-inner nav { width: 100%; }
+.header-inner > nav { grid-column: 1 / -1; grid-row: 2; }
 .header-inner .menu { justify-content: space-between; gap: 4px 8px; }
+.header-inner .menu li { flex-shrink: 0; }
+.header-inner .menu a { white-space: nowrap; }
+.burger-menu { grid-column: 2; grid-row: 1; justify-self: end; }
+.burger-menu summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+}
+.burger-menu summary::-webkit-details-marker { display: none; }
+/* Три полоски: одна основная и две тени. */
+.burger-menu summary span {
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -7px currentColor, 0 7px currentColor;
+}
+.burger-menu summary:hover, .burger-menu[open] summary {
+    color: var(--yellow);
+    border-color: var(--yellow);
+}
+.burger-menu summary:focus-visible { outline: 2px solid var(--yellow); }
+/* Выпадающее меню не занимает место в шапке и не сужает её пункты. */
+.burger-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(260px, 100%);
+    max-height: 60vh;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 8px;
+}
+.burger-links ul { list-style: none; margin: 0; padding: 0; }
+.burger-links a {
+    display: block;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: var(--text);
+}
+.burger-links a:hover, .burger-links a[aria-current="page"] {
+    color: var(--yellow);
+    background: var(--bg);
+}
 .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
 .brand__name { font: bold clamp(1.2rem, 4vw, 1.55rem)/1 Georgia, 'Times New Roman', serif; white-space: nowrap; text-shadow: 2px 2px 0 var(--blue); }
 .brand__name b:first-child { color: var(--red); }
@@ -123,8 +174,9 @@ figcaption { color: var(--muted); font-size: .83rem; margin-top: 8px; }
 @media (min-width: 600px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 700px) {
     html { scroll-padding-top: 100px; }
-    .header-inner { justify-content: space-between; gap: 12px 24px; padding-block: 16px; }
-    .header-inner nav { width: auto; }
+    .header-inner { grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px 24px; padding-block: 16px; }
+    .header-inner > nav { grid-column: 2; grid-row: 1; }
+    .burger-menu { grid-column: 3; }
     .header-inner .menu { gap: 8px 22px; }
     .menu a { font-size: .95rem; }
     .brand { gap: 13px; }
